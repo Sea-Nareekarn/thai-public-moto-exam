@@ -23,6 +23,13 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -33,6 +40,11 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 .container {
@@ -1191,8 +1203,289 @@ body {
   }
 }
 
-@media (max-width: 520px) {
-  .hero-copy h1 { font-size: 1.45rem; }
-  .q-grid { grid-template-columns: repeat(6, 1fr); }
-  .brand-text small { display: none; }
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .topbar-inner {
+    min-height: 58px;
+    padding: 8px 0;
+  }
+
+  .plate-badge {
+    font-size: 0.7rem;
+    padding: 4px 7px;
+  }
+
+  .brand-text strong {
+    font-size: 0.9rem;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .nav-btn {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    min-height: 36px;
+  }
+
+  .main-content {
+    padding-top: 16px;
+    padding-bottom: 36px;
+  }
+
+  .hero-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.4rem;
+  }
+
+  .hero-copy p {
+    font-size: 0.88rem;
+  }
+
+  .stat-box {
+    padding: 11px 12px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .exam-card {
+    padding: 18px 16px;
+  }
+
+  .exam-card h3 {
+    font-size: 1.08rem;
+  }
+
+  .btn {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+
+  .wrong-bank-banner {
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wrong-bank-actions {
+    width: 100%;
+  }
+
+  .wrong-bank-actions .btn {
+    flex: 1;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-item {
+    padding: 12px 14px;
+  }
+
+  /* ===== หน้าทำข้อสอบบนมือถือ ===== */
+  #view-exam {
+    padding-bottom: 76px;
+  }
+
+  .exam-topbar {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .exam-info h2 {
+    font-size: 0.98rem;
+  }
+
+  .exam-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timer-pill {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .timer-pill strong {
+    font-size: 0.95rem;
+  }
+
+  .question-panel {
+    padding: 16px 14px;
+  }
+
+  .question-meta {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .q-number {
+    font-size: 0.88rem;
+  }
+
+  .q-category {
+    font-size: 0.74rem;
+    padding: 2px 8px;
+  }
+
+  .btn-flag {
+    font-size: 0.78rem;
+    padding: 5px 9px;
+  }
+
+  .sign-container {
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sign-svg {
+    width: 112px;
+    height: 112px;
+  }
+
+  .sign-svg.sign-wide {
+    width: 180px;
+    height: 108px;
+  }
+
+  .q-text {
+    font-size: 1.04rem;
+    margin-bottom: 14px;
+  }
+
+  .choice-btn {
+    padding: 13px 12px;
+    font-size: 0.94rem;
+    gap: 10px;
+    min-height: 48px;
+  }
+
+  /* แถบปุ่มข้อก่อนหน้า / ข้อถัดไป ติดขอบล่างมือถือ กดง่ายด้วยนิ้วโป้ง */
+  .question-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin-top: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+    z-index: 40;
+  }
+
+  .question-nav .btn {
+    flex: 1;
+  }
+
+  .navigator-panel {
+    padding: 14px;
+  }
+
+  .q-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .q-dot {
+    height: 38px;
+    font-size: 0.82rem;
+  }
+
+  /* ===== หน้าผลสอบ & โพยท่องจำบนมือถือ ===== */
+  .result-hero {
+    padding: 20px 16px;
+  }
+
+  .result-hero h2 {
+    font-size: 1.3rem;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .result-actions .btn {
+    width: 100%;
+  }
+
+  .card-section {
+    padding: 16px 14px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+
+  .cheat-table {
+    font-size: 0.84rem;
+    table-layout: fixed;
+  }
+
+  .cheat-table td {
+    padding: 8px 6px;
+    word-break: break-word;
+  }
+
+  .signs-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .sign-tile {
+    padding: 12px 8px;
+  }
+
+  .sign-tile .sign-svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .sign-tile .sign-svg.sign-wide {
+    width: 112px;
+    height: 68px;
+  }
+}
+
+@media (max-width: 380px) {
+  .q-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text strong {
+    font-size: 0.82rem;
+  }
 }

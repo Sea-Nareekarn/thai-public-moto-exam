@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติวสอบใบขับขี่จักรยานยนต์สาธารณะ | จำลองสอบ E-Exam 30 ข้อ & 50 ข้อ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- แถบนำทางด้านบน -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="btnHomeLogo" type="button">
+        <span class="plate-badge">ป้ายเหลือง</span>
+        <span class="brand-text">
+          <strong>สอบใบขับขี่ จยย.สาธารณะ</strong>
+          <small>จำลองระบบ E-Exam กรมการขนส่งทางบก</small>
+        </span>
+      </button>
+      <nav class="topbar-nav">
+        <button class="nav-btn active" data-view="home" type="button">หน้าหลัก</button>
+        <button class="nav-btn" data-view="cheatsheet" type="button">โพยท่องจำ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== หน้าหลัก (HOME) ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="pill">อัปเดตแนวข้อสอบจริง • ผ่านเกณฑ์ 90%</div>
+          <h1>ฝึกทำข้อสอบใบขับขี่<br />รถจักรยานยนต์สาธารณะ</h1>
+          <p>
+            รวมคลังข้อสอบตรงแนวกรมการขนส่งทางบกทั้ง <strong>ชุด 30 ข้อ (เฉพาะรถสาธารณะ)</strong>
+            และ <strong>ชุด 50 ข้อ (ทฤษฎีมาตรฐานครบทุกหมวด)</strong> พร้อมภาพป้ายจราจรจริงและคำอธิบายกฎหมายทุกข้อ
+          </p>
+        </div>
+        <div class="stats-grid" id="homeStats">
+          <div class="stat-box">
+            <span class="stat-label">คลังข้อสอบทั้งหมด</span>
+            <strong class="stat-value" id="statTotalBank">95 ข้อ</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ซ้อมสอบแล้ว</span>
+            <strong class="stat-value" id="statAttempts">0 ครั้ง</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ผ่านเกณฑ์ 90%</span>
+            <strong class="stat-value text-green" id="statPassed">0 ครั้ง</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ข้อที่เคยตอบผิด</span>
+            <strong class="stat-value text-red" id="statWrongCount">0 ข้อ</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- โหมดจำลองสอบจริง E-Exam -->
+      <div class="section-header">
+        <h2>โหมดจำลองสอบจริง (E-Exam)</h2>
+        <p>จับเวลา 60 นาที สุ่มข้อสอบและสลับตัวเลือก ตรวจผลเมื่อส่งข้อสอบ เกณฑ์ผ่าน 90%</p>
+      </div>
+
+      <div class="exam-cards">
+        <article class="exam-card exam-card-primary">
+          <div class="card-badge badge-yellow">แนะนำ • ชุดเฉพาะสาธารณะ</div>
+          <h3>ชุด 30 ข้อ เฉพาะ จยย.สาธารณะ</h3>
+          <p class="card-desc">
+            เน้นกฎหมายเฉพาะรถจักรยานยนต์สาธารณะ, ป้ายเหลือง, อัตราโทษปรับ, การแต่งกาย,
+            หลักมารยาท <strong>"คิดดี พูดดี ทำดี"</strong> และภาษาอังกฤษเบื้องต้น
+          </p>
+          <ul class="card-meta">
+            <li>จำนวน <strong>30 ข้อ</strong> (สุ่มจากคลังเฉพาะสาธารณะ)</li>
+            <li>เกณฑ์ผ่าน <strong>27 / 30 ข้อ</strong> (ผิดได้ไม่เกิน 3 ข้อ)</li>
+            <li>เวลาทำข้อสอบ <strong>60 นาที</strong></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-full" id="btnStartExam30" type="button">เริ่มจำลองสอบ 30 ข้อ</button>
+            <button class="btn btn-outline btn-full" id="btnStudyPublicAll" type="button">โหมดติว (เฉลยทันที 40 ข้อ)</button>
+          </div>
+        </article>
+
+        <article class="exam-card">
+          <div class="card-badge badge-blue">ชุดเต็มมาตรฐานขนส่ง</div>
+          <h3>ชุด 50 ข้อ ทฤษฎีมาตรฐานครบทุกหมวด</h3>
+          <p class="card-desc">
+            รวมครบทุกหมวดตามระบบ E-Exam: พ.ร.บ.รถยนต์, กฎหมายจราจร, ป้ายบังคับ, ป้ายเตือน,
+            เครื่องหมายบนพื้นทาง, ขับขี่ปลอดภัย, บำรุงรักษารถ + รถสาธารณะ
+          </p>
+          <ul class="card-meta">
+            <li>จำนวน <strong>50 ข้อ</strong> (สุ่มครบทุกหมวด)</li>
+            <li>เกณฑ์ผ่าน <strong>45 / 50 ข้อ</strong> (ผิดได้ไม่เกิน 5 ข้อ)</li>
+            <li>เวลาทำข้อสอบ <strong>60 นาที</strong></li>
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-navy btn-full" id="btnStartExam50" type="button">เริ่มจำลองสอบ 50 ข้อ</button>
+            <button class="btn btn-outline btn-full" id="btnStudyGeneralAll" type="button">โหมดติว (เฉลยทันที 55 ข้อ)</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ทวนข้อที่เคยตอบผิด -->
+      <div class="wrong-bank-banner" id="wrongBankBanner" style="display: none;">
+        <div>
+          <h3>ทบทวนข้อที่เคยตอบผิด (<span id="wrongBannerCount">0</span> ข้อ)</h3>
+          <p>ระบบบันทึกข้อที่คุณเคยตอบพลาดไว้ให้ กดซ้อมซ้ำจนกว่าจะตอบถูกเพื่อลบออกจากรายการผิด</p>
+        </div>
+        <div class="wrong-bank-actions">
+          <button class="btn btn-danger" id="btnStartWrongDrill" type="button">ติวข้อที่เคยผิด</button>
+          <button class="btn btn-ghost" id="btnClearWrongBank" type="button">ล้างรายการ</button>
+        </div>
+      </div>
+
+      <!-- ติวแยกตามหมวดหมู่ -->
+      <div class="section-header">
+        <h2>โหมดติวแยกหมวดหมู่ (เฉลยทันทีพร้อมคำอธิบาย)</h2>
+        <p>เลือกเจาะลึกทีละหมวดที่ยังไม่แม่น กดตอบแล้วเห็นเฉลยและข้อกฎหมายทันที</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <!-- ประวัติการสอบล่าสุด -->
+      <div id="historySection" style="display: none;">
+        <div class="section-header history-header">
+          <div>
+            <h2>ประวัติการซ้อมสอบล่าสุด</h2>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnClearHistory" type="button">ล้างประวัติ</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== หน้าทำข้อสอบ (EXAM / STUDY) ==================== -->
+    <section id="view-exam" class="view">
+      <div class="exam-topbar">
+        <div class="exam-info">
+          <span class="mode-tag" id="examModeTag">จำลองสอบ E-Exam</span>
+          <h2 id="examTitle">ชุด 30 ข้อ เฉพาะ จยย.สาธารณะ</h2>
+        </div>
+        <div class="exam-controls">
+          <div class="timer-pill" id="timerPill">
+            <span>เวลาเหลือ</span>
+            <strong id="timerDisplay">60:00</strong>
+          </div>
+          <button class="btn btn-success btn-sm" id="btnSubmitExam" type="button">ส่งข้อสอบ</button>
+          <button class="btn btn-ghost btn-sm" id="btnExitExam" type="button">ออก</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="exam-layout">
+        <!-- พื้นที่คำถาม -->
+        <div class="question-panel">
+          <div class="question-meta">
+            <span class="q-number" id="qNumberLabel">ข้อที่ 1 / 30</span>
+            <span class="q-category" id="qCategoryLabel">หมวดหมู่</span>
+            <button class="btn-flag" id="btnFlagQuestion" type="button" title="ปักธงไว้ทวนทีหลัง">
+              ⚑ ปักธงทวน
+            </button>
+          </div>
+
+          <div id="qSignContainer" class="sign-container" style="display: none;"></div>
+
+          <h3 class="q-text" id="qText">กำลังโหลดคำถาม...</h3>
+
+          <div class="choices-list" id="choicesList"></div>
+
+          <!-- กล่องเฉลยทันที (แสดงเฉพาะโหมดติว) -->
+          <div class="instant-feedback" id="instantFeedback" style="display: none;">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <p class="feedback-exp" id="feedbackExp"></p>
+          </div>
+
+          <div class="question-nav">
+            <button class="btn btn-outline" id="btnPrevQ" type="button">← ข้อก่อนหน้า</button>
+            <span class="kbd-hint">คีย์ลัด: กด 1–4 เลือกคำตอบ • ←/→ เปลี่ยนข้อ</span>
+            <button class="btn btn-primary" id="btnNextQ" type="button">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <!-- แผงเลขข้อทั้งหมด -->
+        <aside class="navigator-panel">
+          <div class="nav-panel-head">
+            <strong>แผนผังข้อสอบ</strong>
+            <span id="answeredCounter">ตอบแล้ว 0/30</span>
+          </div>
+          <div class="q-grid" id="qGrid"></div>
+          <div class="q-legend">
+            <span><i class="dot dot-current"></i> ข้อปัจจุบัน</span>
+            <span><i class="dot dot-answered"></i> ตอบแล้ว</span>
+            <span><i class="dot dot-flagged"></i> ปักธง</span>
+            <span><i class="dot dot-empty"></i> ยังไม่ตอบ</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== หน้าสรุปผลสอบ (RESULT) ==================== -->
+    <section id="view-result" class="view">
+      <div class="result-hero" id="resultHero">
+        <div class="result-badge" id="resultBadge">สอบผ่าน</div>
+        <h2 id="resultHeadline">ยินดีด้วย! คุณผ่านเกณฑ์ 90%</h2>
+        <p id="resultSubtext"></p>
+        <div class="result-stats">
+          <div class="r-stat">
+            <span>คะแนนที่ได้</span>
+            <strong id="resScore">28 / 30</strong>
+          </div>
+          <div class="r-stat">
+            <span>คิดเป็นร้อยละ</span>
+            <strong id="resPercent">93.3%</strong>
+          </div>
+          <div class="r-stat">
+            <span>เกณฑ์ผ่าน</span>
+            <strong id="resPassReq">27 ข้อ (90%)</strong>
+          </div>
+          <div class="r-stat">
+            <span>เวลาที่ใช้</span>
+            <strong id="resTime">12:30 นาที</strong>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btnRetrySameMode" type="button">ลองสอบชุดนี้อีกครั้ง</button>
+          <button class="btn btn-danger" id="btnDrillResultWrong" type="button" style="display: none;">ติวเฉพาะข้อที่ผิด</button>
+          <button class="btn btn-outline" id="btnResultHome" type="button">กลับหน้าหลัก</button>
+        </div>
+      </div>
+
+      <!-- คะแนนแยกตามหมวดหมู่ -->
+      <div class="card-section">
+        <h3>คะแนนแยกตามหมวดหมู่</h3>
+        <div class="cat-breakdown" id="catBreakdown"></div>
+      </div>
+
+      <!-- รีวิวคำตอบ -->
+      <div class="card-section">
+        <div class="review-header">
+          <h3>ตรวจเฉลยและคำอธิบาย</h3>
+          <div class="filter-tabs" id="reviewFilterTabs">
+            <button class="filter-tab active" data-filter="wrong" type="button">เฉพาะข้อที่ผิด</button>
+            <button class="filter-tab" data-filter="all" type="button">ทั้งหมด</button>
+            <button class="filter-tab" data-filter="correct" type="button">เฉพาะข้อที่ถูก</button>
+          </div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== หน้าโพยท่องจำ (CHEAT SHEET) ==================== -->
+    <section id="view-cheatsheet" class="view">
+      <div class="section-header">
+        <h2>โพยท่องจำก่อนเข้าห้องสอบ จยย.สาธารณะ</h2>
+        <p>สรุปตัวเลขกฎหมาย, หลัก "คิดดี พูดดี ทำดี", ประโยคภาษาอังกฤษ และป้ายจราจรที่ออกสอบบ่อยที่สุด</p>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="card-section">
+          <h3>1. ตัวเลขกฎหมายที่ออกสอบบ่อย</h3>
+          <table class="cheat-table">
+            <tbody>
+              <tr><td>อายุขั้นต่ำขอใบขับขี่ <strong>จยย.สาธารณะ</strong></td><td><strong>20 ปีบริบูรณ์</strong> (รถยนต์สาธารณะ 22 ปี)</td></tr>
+              <tr><td>ต้องมีใบขับขี่ จยย.ส่วนบุคคลมาก่อน</td><td><strong>ไม่น้อยกว่า 1 ปี</strong></td></tr>
+              <tr><td>อายุใบขับขี่สาธารณะ</td><td><strong>3 ปี</strong> (ต่อล่วงหน้าได้ไม่เกิน 3 เดือน)</td></tr>
+              <tr><td>ถูกเพิกถอนใบขับขี่สาธารณะ ขอใหม่ได้เมื่อพ้น</td><td><strong>3 ปี</strong></td></tr>
+              <tr><td>ปริมาณแอลกอฮอล์ผู้ขับรถสาธารณะ</td><td><strong>ไม่เกิน 20 มิลลิกรัม%</strong></td></tr>
+              <tr><td>โทษปรับปฏิเสธผู้โดยสาร / พูดจาไม่สุภาพ / แต่งกายผิดระเบียบ</td><td><strong>ไม่เกิน 1,000 บาท</strong></td></tr>
+              <tr><td>ใบขับขี่หาย/ชำรุด ยื่นขอใบแทนภายใน</td><td><strong>15 วัน</strong> นับแต่วันทราบเหตุ</td></tr>
+              <tr><td>เปลี่ยนสีรถแจ้งภายใน / โอนรถแจ้งภายใน</td><td><strong>7 วัน</strong> / <strong>15 วัน</strong></td></tr>
+              <tr><td>จยย. ตรวจสภาพ (ตรอ.) ก่อนต่อภาษีเมื่ออายุครบ</td><td><strong>5 ปีขึ้นไป</strong></td></tr>
+              <tr><td>ภาษีขาดเสียเพิ่มเดือนละ / ค้างกี่ปีถูกระงับทะเบียน</td><td><strong>ร้อยละ 1 ต่อเดือน</strong> / <strong>3 ปี</strong></td></tr>
+              <tr><td>เปิดไฟเลี้ยวก่อนเลี้ยวหรือเปลี่ยนเลน</td><td><strong>ไม่น้อยกว่า 30 เมตร</strong> (เห็นชัด 60 ม.)</td></tr>
+              <tr><td>จอดรถชิดขอบทางด้านซ้ายห่างไม่เกิน</td><td><strong>25 เซนติเมตร</strong></td></tr>
+              <tr><td>ห้ามจอดรถใกล้ทางแยก / ใกล้ทางม้าลาย</td><td><strong>10 เมตร</strong> / <strong>3 เมตร</strong></td></tr>
+              <tr><td>เสียงท่อไอเสีย จยย. ตามกฎหมายไม่เกิน</td><td><strong>95 เดซิเบล (เอ)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-section">
+          <h3>2. หลักมารยาท "คิดดี • พูดดี • ทำดี" (ออกสอบบ่อยมาก!)</h3>
+          <div class="kpt-list">
+            <div class="kpt-item kpt-think">
+              <strong>คิดดี (ทัศนคติ/จิตใจ)</strong>
+              <ul>
+                <li>เคารพผู้โดยสารในฐานะผู้มีอุปการะคุณ</li>
+                <li>ซื่อสัตย์สุจริต ตรงต่อเวลา ไม่อาฆาตจองเวร</li>
+                <li>นอบน้อมต่อผู้ใหญ่ อ่อนหวานต่อผู้น้อย</li>
+                <li>เอาใจเขามาใส่ใจเรา มองโลกในแง่ดี เอาใจใส่เด็ก/คนชรา</li>
+              </ul>
+            </div>
+            <div class="kpt-item kpt-speak">
+              <strong>พูดดี (วาจา/การสื่อสาร)</strong>
+              <ul>
+                <li>กล่าว "ขอโทษ" ทันทีเมื่อพลั้งพลาด และ "ขอบคุณ" เสมอ</li>
+                <li>ไม่พูดเสียดสี กระทบกระทั่ง ล้อเลียน หรือตำหนิผู้โดยสาร</li>
+                <li>ไม่ใช้คำหยาบ ไม่ตะคอก ไม่ส่งเสียงดังเอิกเกริก</li>
+              </ul>
+            </div>
+            <div class="kpt-item kpt-act">
+              <strong>ทำดี (กิริยาท่าทาง/ข้อห้าม)</strong>
+              <ul>
+                <li>แต่งกายสุภาพ กางเกงขายาว รองเท้าหุ้มส้น สวมเสื้อวิน & หมวกกันน็อก</li>
+                <li>ห้ามแคะ ล้วง แกะ เกา หาว เรอ บ้วนเสมหะต่อหน้าผู้โดยสาร</li>
+                <li>ห้ามแสดงกิริยาดูหมิ่น หรือแสดงความร่าเริงขณะผู้โดยสารมีทุกข์</li>
+                <li>ห้ามสูบบุหรี่ ดื่มสุรา เล่นพนัน แย่งชิงหรือถ่วงเวลาผู้โดยสาร</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <h3>3. ประโยคภาษาอังกฤษที่มักออกสอบ</h3>
+        <table class="cheat-table">
+          <tbody>
+            <tr><td><strong>Where would you like to go?</strong></td><td>คุณต้องการจะไปที่ไหน?</td></tr>
+            <tr><td><strong>Can you take me to the nearest hotel?</strong></td><td>คุณช่วยพาฉันไปโรงแรมที่ใกล้ที่สุดได้ไหม?</td></tr>
+            <tr><td><strong>Is it far from here?</strong></td><td>ไกลจากตรงนี้มากไหม?</td></tr>
+            <tr><td><strong>How much is the fare?</strong></td><td>ค่าโดยสารเท่าไหร่?</td></tr>
+            <tr><td><strong>Keep the change.</strong></td><td>เก็บเงินทอนไว้ได้เลย (ไม่ต้องทอน)</td></tr>
+            <tr><td><strong>Please slow down.</strong></td><td>กรุณาขับช้าลงหน่อย</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-section">
+        <h3>4. รวมป้ายจราจรและเครื่องหมายพื้นทางที่ออกสอบ</h3>
+        <div class="signs-gallery" id="signsGallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>เว็บฝึกทำข้อสอบเพื่อการศึกษาและเตรียมความพร้อมสอบใบขับขี่รถจักรยานยนต์สาธารณะ (เกณฑ์ผ่าน 90%)</p>
+    </div>
+  </footer>
+
+  <!-- โหลดฐานข้อมูลข้อสอบและสคริปต์หลัก -->
+  <script src="data/signs-svg.js"></script>
+  <script src="data/questions-public-30.js"></script>
+  <script src="data/questions-general-50.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
